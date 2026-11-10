@@ -115,14 +115,6 @@ class _OpenMeetingCardState extends State<OpenMeetingCard> {
   final TextEditingController _remarks = TextEditingController();
   final FocusNode _focus = FocusNode();
 
-  static const _quickRemarks = [
-    'Order confirmed',
-    'Follow-up needed',
-    'No order today',
-    'Payment collected',
-    'Stock checked',
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -342,29 +334,7 @@ class _OpenMeetingCardState extends State<OpenMeetingCard> {
                     contentPadding: const EdgeInsets.all(14),
                   ),
                 ),
-                const SizedBox(height: 2),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final q in _quickRemarks)
-                      ActionChip(
-                        label: Text(q),
-                        onPressed: busy ? null : () => _addQuickRemark(q),
-                        labelStyle: TextStyle(
-                          fontSize: 12.5,
-                          color: color[800],
-                          fontWeight: FontWeight.w500,
-                        ),
-                        backgroundColor: color[50],
-                        side: BorderSide(color: color[100]!),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        visualDensity: VisualDensity.compact,
-                      ),
-                  ],
-                ),
+
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
